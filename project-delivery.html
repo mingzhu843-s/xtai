@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>黑极外卖系统 - 陈炫泰作品集</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .delivery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .delivery-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .delivery-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #00d4ff 0%, #06b6d4 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .delivery-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .tech-badges {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .tech-badge {
+            padding: 0.5rem 1.25rem;
+            background: rgba(0, 212, 255, 0.1);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--accent-blue);
+        }
+
+        .section-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            background: var(--bg-secondary);
+            padding: 0.5rem;
+            border-radius: 15px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-tab {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-tab.active {
+            background: linear-gradient(135deg, #00d4ff 0%, #06b6d4 100%);
+            color: white;
+        }
+
+        .section-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .overview-section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .overview-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-blue);
+        }
+
+        .overview-section p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .feature-card {
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            border: 1px solid rgba(0, 212, 255, 0.1);
+        }
+
+        .feature-card i {
+            font-size: 2rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .gallery-item {
+            background: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 212, 255, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .gallery-item .caption {
+            padding: 1rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .architecture-img {
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: block;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .code-section {
+            background: #0d0d12;
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            overflow-x: auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .code-section pre {
+            color: var(--text-secondary);
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            white-space: pre-wrap;
+        }
+
+        .code-section code {
+            display: block;
+        }
+
+        .api-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .api-table th, .api-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .api-table th {
+            color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        .api-table td {
+            color: var(--text-secondary);
+        }
+
+        .highlight-row {
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .diff-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--accent-blue);
+        }
+
+        .diff-card h4 {
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+        }
+
+        .diff-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .source-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, #00d4ff 0%, #06b6d4 100%);
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .source-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0, 212, 255, 0.4);
+        }
+
+        .source-link.disabled {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-secondary);
+            cursor: not-allowed;
+        }
+
+        .source-link.disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            cursor: zoom-out;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            cursor: zoom-in;
+        }
+
+        .gallery-item img {
+            cursor: zoom-in;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <div class="nav-logo" onclick="window.location.href='index.html'">陈炫泰</div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="project-tarot.html">塔罗牌工具</a>
+                <a href="project-delivery.html">黑极外卖</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="delivery-container">
+        <div class="delivery-header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> 返回首页
+            </a>
+            <h1>🍽️ 黑极外卖系统</h1>
+            <p>完整的外卖订餐系统，包含管理后台和微信小程序用户端，采用 Spring Boot + Vue.js 技术栈</p>
+            <div class="tech-badges">
+                <span class="tech-badge">Spring Boot</span>
+                <span class="tech-badge">Vue.js</span>
+                <span class="tech-badge">MySQL</span>
+                <span class="tech-badge">Redis</span>
+                <span class="tech-badge">WebSocket</span>
+                <span class="tech-badge">JWT</span>
+            </div>
+        </div>
+
+        <div class="section-tabs">
+            <button class="section-tab active"><i class="fas fa-info-circle"></i> 项目概述</button>
+            <button class="section-tab"><i class="fas fa-sitemap"></i> 架构设计</button>
+            <button class="section-tab"><i class="fas fa-database"></i> 数据库设计</button>
+            <button class="section-tab"><i class="fas fa-code"></i> API文档</button>
+            <button class="section-tab"><i class="fas fa-images"></i> 项目截图</button>
+            <button class="section-tab"><i class="fas fa-lightbulb"></i> 难点解决方案</button>
+        </div>
+
+        <div class="section-content active">
+            <div class="overview-section">
+                <h3>📋 项目简介</h3>
+                <p>黑极外卖是一个面向餐饮企业的外卖订餐系统，提供完整的线上点餐解决方案。系统分为管理端和用户端两大部分，管理端供餐饮企业内部员工使用，用户端供消费者使用。</p>
+                <p>系统采用前后端分离架构，后端基于 Spring Boot 框架，前端管理后台使用 Vue.js，用户端为微信小程序。通过 RESTful API 进行数据交互，使用 Redis 进行缓存优化，WebSocket 实现来单提醒功能。</p>
+            </div>
+
+            <div class="overview-section">
+                <h3>🎯 核心功能</h3>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <i class="fas fa-utensils"></i>
+                        <h4>菜品管理</h4>
+                        <p>菜品的增删改查、上下架管理</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-shopping-cart"></i>
+                        <h4>购物车</h4>
+                        <p>商品的添加、删除、数量调整</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-credit-card"></i>
+                        <h4>在线支付</h4>
+                        <p>微信支付集成，订单支付流程</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-file-alt"></i>
+                        <h4>订单管理</h4>
+                        <p>订单查询、取消、派送、完成</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-users"></i>
+                        <h4>员工管理</h4>
+                        <p>员工信息管理、权限控制</p>
+                    </div>
+                    <div class="feature-card">
+                        <i class="fas fa-bell"></i>
+                        <h4>来单提醒</h4>
+                        <p>WebSocket推送，语音播报提醒</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overview-section">
+                <h3>📁 项目结构</h3>
+                <div class="code-section">
+                    <pre><code>heiji-delivery/
+├── heiji-api/              # 后端API服务
+│   ├── controller/         # REST API控制器
+│   ├── service/            # 业务逻辑层
+│   ├── mapper/             # 数据访问层
+│   ├── entity/             # 数据库实体
+│   ├── dto/                # 数据传输对象
+│   ├── config/             # 配置类
+│   └── utils/              # 工具类
+├── heiji-admin/            # 管理后台前端
+│   ├── src/
+│   │   ├── views/          # 页面组件
+│   │   ├── components/     # 公共组件
+│   │   └── api/            # API请求封装
+│   └── package.json
+├── heiji-miniprogram/      # 微信小程序
+│   ├── pages/              # 小程序页面
+│   ├── components/         # 小程序组件
+│   └── utils/              # 工具函数
+└── README.md</code></pre>
+                </div>
+            </div>
+
+            <div class="overview-section">
+                <h3>🔗 源码链接</h3>
+                <a href="#" class="source-link disabled" onclick="return false;">
+                    <i class="fab fa-github"></i> GitHub仓库（暂无）
+                </a>
+                <p style="color: var(--text-secondary); margin-top: 1rem; font-size: 0.9rem;">仓库正在整理中，稍后将提供完整源码链接</p>
+            </div>
+        </div>
+
+        <div class="section-content">
+            <div class="overview-section">
+                <h3>🏗️ 功能架构图</h3>
+                <img src="assets/images/architecture-1.png" alt="功能架构图" class="architecture-img" onclick="openModal(this)">
+            </div>
+
+            <div class="overview-section">
+                <h3>📐 技术架构</h3>
+                <div class="code-section">
+                    <pre><code>┌─────────────────────────────────────────────────────────────┐
+│                      用户端（微信小程序）                      │
+│  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ │
+│  │ 分类浏览 │ │ 菜品查询 │ │ 购物车  │ │ 下单支付 │ │ 历史订单 │ │
+│  └────┬────┘ └────┬────┘ └────┬────┘ └────┬────┘ └────┬────┘ │
+│       └───────────┴───────────┴───────────┴───────────┘       │
+└─────────────────────────────────────────────────────────────┘
+                           │
+                           ▼
+┌─────────────────────────────────────────────────────────────┐
+│                   统一后端API服务                              │
+│  ┌───────────────────────────────────────────────────────┐   │
+│  │               Spring Boot 核心框架                     │   │
+│  ├───────────────────────────────────────────────────────┤   │
+│  │  RESTful API接口 | JWT统一身份校验 | Redis缓存加速      │   │
+│  └───────────────────────────────────────────────────────┘   │
+└─────────────────────────────────────────────────────────────┘
+                           │
+                           ▼
+┌─────────────────────────────────────────────────────────────┐
+│                      管理端（Web后台）                         │
+│  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ │
+│  │ 员工管理 │ │ 分类管理 │ │ 菜品管理 │ │ 订单管理 │ │ 数据统计 │ │
+│  └────┬────┘ └────┬────┘ └────┬────┘ └────┬────┘ └────┬────┘ │
+│       └───────────┴───────────┴───────────┴───────────┘       │
+└─────────────────────────────────────────────────────────────┘</code></pre>
+                </div>
+            </div>
+
+            <div class="overview-section">
+                <h3>📊 部署架构</h3>
+                <img src="assets/images/architecture-2.png" alt="部署架构图" class="architecture-img" onclick="openModal(this)">
+            </div>
+        </div>
+
+        <div class="section-content">
+            <div class="overview-section">
+                <h3>🗄️ 数据库设计</h3>
+                <p>系统采用 MySQL 数据库，主要包含以下核心数据表：</p>
+            </div>
+
+            <div class="overview-section">
+                <h3>📋 核心数据表结构</h3>
+                <img src="assets/images/database-1.png" alt="数据库表结构1" class="architecture-img" onclick="openModal(this)">
+            </div>
+
+            <div class="overview-section">
+                <img src="assets/images/database-2.png" alt="数据库表结构2" class="architecture-img" onclick="openModal(this)">
+            </div>
+
+            <div class="overview-section">
+                <h3>🔗 表关系说明</h3>
+                <div class="code-section">
+                    <pre><code>orders (订单表)
+├── id: 订单主键
+├── user_id: 用户ID (关联 user 表)
+├── address_book_id: 收货地址ID (关联 address_book 表)
+├── order_time: 下单时间
+├── status: 订单状态
+├── amount: 订单金额
+└── order_detail: 订单详情列表 (一对多关联 order_detail)
+
+order_detail (订单明细表)
+├── id: 详情主键
+├── order_id: 订单ID (关联 orders 表)
+├── dish_id: 菜品ID (关联 dish 表)
+├── setmeal_id: 套餐ID (关联 setmeal 表)
+└── amount: 数量
+
+employee (员工表)
+├── id: 员工主键
+├── username: 用户名
+├── password: 密码(加密)
+├── name: 姓名
+└── status: 状态
+
+address_book (地址簿表)
+├── id: 地址主键
+├── user_id: 用户ID
+├── consignee: 收货人
+├── phone: 联系电话
+├── detail: 详细地址
+└── is_default: 是否默认</code></pre>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-content">
+            <div class="overview-section">
+                <h3>📡 API文档</h3>
+                <p>系统提供完整的 RESTful API 接口，以下为核心接口示例：</p>
+            </div>
+
+            <div class="overview-section">
+                <h3>🔐 认证接口</h3>
+                <table class="api-table">
+                    <thead>
+                        <tr>
+                            <th>接口</th>
+                            <th>方法</th>
+                            <th>描述</th>
+                            <th>参数</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="highlight-row">
+                            <td>/api/employee/login</td>
+                            <td>POST</td>
+                            <td>员工登录</td>
+                            <td>username, password</td>
+                        </tr>
+                        <tr>
+                            <td>/api/employee/logout</td>
+                            <td>POST</td>
+                            <td>员工退出</td>
+                            <td>-</td>
+                        </tr>
+                        <tr>
+                            <td>/api/user/wxlogin</td>
+                            <td>POST</td>
+                            <td>微信用户登录</td>
+                            <td>code</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="overview-section">
+                <h3>🍽️ 菜品接口</h3>
+                <table class="api-table">
+                    <thead>
+                        <tr>
+                            <th>接口</th>
+                            <th>方法</th>
+                            <th>描述</th>
+                            <th>参数</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="highlight-row">
+                            <td>/api/dish</td>
+                            <td>GET</td>
+                            <td>查询菜品列表</td>
+                            <td>categoryId, name</td>
+                        </tr>
+                        <tr>
+                            <td>/api/dish</td>
+                            <td>POST</td>
+                            <td>新增菜品</td>
+                            <td>dish对象</td>
+                        </tr>
+                        <tr>
+                            <td>/api/dish/{id}</td>
+                            <td>PUT</td>
+                            <td>修改菜品</td>
+                            <td>dish对象</td>
+                        </tr>
+                        <tr>
+                            <td>/api/dish/status/{status}</td>
+                            <td>POST</td>
+                            <td>菜品起售/停售</td>
+                            <td>ids</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="overview-section">
+                <h3>🛒 订单接口</h3>
+                <table class="api-table">
+                    <thead>
+                        <tr>
+                            <th>接口</th>
+                            <th>方法</th>
+                            <th>描述</th>
+                            <th>参数</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="highlight-row">
+                            <td>/api/order</td>
+                            <td>POST</td>
+                            <td>提交订单</td>
+                            <td>order对象</td>
+                        </tr>
+                        <tr>
+                            <td>/api/order/user</td>
+                            <td>GET</td>
+                            <td>查询用户订单</td>
+                            <td>page, pageSize</td>
+                        </tr>
+                        <tr>
+                            <td>/api/order/{id}</td>
+                            <td>GET</td>
+                            <td>查询订单详情</td>
+                            <td>id</td>
+                        </tr>
+                        <tr>
+                            <td>/api/order/{id}/status</td>
+                            <td>PUT</td>
+                            <td>修改订单状态</td>
+                            <td>status</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="overview-section">
+                <h3>📝 API请求示例</h3>
+                <div class="code-section">
+                    <pre><code>// 员工登录请求
+POST /api/employee/login
+Content-Type: application/json
+
+{
+    "username": "admin",
+    "password": "123456"
+}
+
+// 响应示例
+{
+    "code": 1,
+    "msg": "成功",
+    "data": {
+        "id": 1,
+        "username": "admin",
+        "name": "管理员",
+        "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+    }
+}
+
+// 查询菜品列表
+GET /api/dish?categoryId=1&page=1&pageSize=10
+
+// 提交订单
+POST /api/order
+Content-Type: application/json
+
+{
+    "addressBookId": 1,
+    "remark": "不要辣",
+    "phone": "13800138000",
+    "orderDetails": [
+        {
+            "dishId": 1,
+            "quantity": 2
+        }
+    ]
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="overview-section">
+                <h3>📷 API文档截图</h3>
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="assets/images/api-doc-1.png" alt="API文档1" onclick="openModal(this)">
+                        <div class="caption">认证接口文档</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/api-doc-2.png" alt="API文档2" onclick="openModal(this)">
+                        <div class="caption">菜品接口文档</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/api-doc-3.png" alt="API文档3" onclick="openModal(this)">
+                        <div class="caption">订单接口文档</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-content">
+            <div class="overview-section">
+                <h3>🖥️ 管理后台页面</h3>
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="assets/images/admin-dashboard.png" alt="工作台" onclick="openModal(this)">
+                        <div class="caption">工作台 - 数据概览</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/admin-orders.png" alt="订单管理" onclick="openModal(this)">
+                        <div class="caption">订单管理</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/admin-dishes.png" alt="菜品管理" onclick="openModal(this)">
+                        <div class="caption">菜品管理</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/admin-categories.png" alt="分类管理" onclick="openModal(this)">
+                        <div class="caption">分类管理</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/admin-setmeals.png" alt="套餐管理" onclick="openModal(this)">
+                        <div class="caption">套餐管理</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/admin-employees.png" alt="员工管理" onclick="openModal(this)">
+                        <div class="caption">员工管理</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/admin-stats.png" alt="数据统计" onclick="openModal(this)">
+                        <div class="caption">数据统计</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="overview-section">
+                <h3>📱 用户端小程序</h3>
+                <div class="image-gallery">
+                    <div class="gallery-item">
+                        <img src="assets/images/mini-home.png" alt="首页" onclick="openModal(this)">
+                        <div class="caption">首页 - 菜品浏览</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/mini-detail.png" alt="菜品详情" onclick="openModal(this)">
+                        <div class="caption">菜品详情</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/mini-cart.png" alt="购物车" onclick="openModal(this)">
+                        <div class="caption">购物车</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/mini-orders.png" alt="订单列表" onclick="openModal(this)">
+                        <div class="caption">订单列表</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="assets/images/mini-profile.png" alt="个人中心" onclick="openModal(this)">
+                        <div class="caption">个人中心</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section-content">
+            <div class="overview-section">
+                <h3>💡 难点解决方案</h3>
+                <p>在开发过程中遇到了多个技术难点，以下是主要问题及解决方案：</p>
+            </div>
+
+            <div class="diff-card">
+                <h4>1. 来单实时提醒 - WebSocket 推送</h4>
+                <p><strong>问题：</strong> 管理后台需要实时获取新订单提醒，传统轮询方式效率低且资源消耗大。</p>
+                <p><strong>解决方案：</strong> 使用 WebSocket 实现服务端主动推送。当新订单创建时，服务端通过 WebSocket 向管理后台推送消息，并配合语音播报功能，确保后厨及时收到订单提醒。</p>
+                <div class="code-section">
+                    <pre><code>// WebSocket 配置
+@Configuration
+public class WebSocketConfig implements WebSocketConfigurer {
+    @Override
+    public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
+        registry.addHandler(orderHandler(), "/ws/order")
+                .setAllowedOriginPatterns("*");
+    }
+    
+    @Bean
+    public WebSocketHandler orderHandler() {
+        return new OrderWebSocketHandler();
+    }
+}
+
+// 订单创建时推送
+@Service
+public class OrderService {
+    @Autowired
+    private SimpMessagingTemplate messagingTemplate;
+    
+    public Order createOrder(OrderDTO dto) {
+        Order order = orderMapper.insert(dto);
+        messagingTemplate.convertAndSend("/topic/orders", order);
+        return order;
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="diff-card">
+                <h4>2. 数据缓存优化 - Redis 缓存策略</h4>
+                <p><strong>问题：</strong> 菜品分类、套餐信息等数据访问频繁，直接查询数据库会造成性能瓶颈。</p>
+                <p><strong>解决方案：</strong> 使用 Redis 缓存热点数据。对菜品分类、套餐列表设置合理的缓存过期时间，在数据更新时及时清理缓存，确保数据一致性。</p>
+                <div class="code-section">
+                    <pre><code>// Redis 缓存配置
+@Service
+public class DishService {
+    @Autowired
+    private StringRedisTemplate redisTemplate;
+    @Autowired
+    private DishMapper dishMapper;
+    
+    public List<Dish> getByCategory(Long categoryId) {
+        String key = "dish:category:" + categoryId;
+        String cached = redisTemplate.opsForValue().get(key);
+        if (cached != null) {
+            return JSON.parseArray(cached, Dish.class);
+        }
+        List<Dish> dishes = dishMapper.selectByCategory(categoryId);
+        redisTemplate.opsForValue().set(key, JSON.toJSONString(dishes), 5, TimeUnit.MINUTES);
+        return dishes;
+    }
+    
+    @CacheEvict(value = "dish", key = "#categoryId")
+    public void updateDish(Dish dish) {
+        dishMapper.updateById(dish);
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="diff-card">
+                <h4>3. 统一身份认证 - JWT Token 机制</h4>
+                <p><strong>问题：</strong> 管理端和用户端需要统一的身份认证方案，支持无状态认证。</p>
+                <p><strong>解决方案：</strong> 使用 JWT (JSON Web Token) 实现统一身份认证。登录成功后生成 Token，后续请求通过 Header 携带 Token 进行身份验证，支持权限控制和 Token 刷新机制。</p>
+                <div class="code-section">
+                    <pre><code>// JWT 过滤器
+@Component
+public class JwtTokenFilter extends OncePerRequestFilter {
+    @Override
+    protected void doFilterInternal(HttpServletRequest request, 
+                                    HttpServletResponse response,
+                                    FilterChain filterChain) throws Exception {
+        String token = request.getHeader("Authorization");
+        if (token != null && token.startsWith("Bearer ")) {
+            token = token.substring(7);
+            Claims claims = JwtUtil.parseToken(token);
+            request.setAttribute("claims", claims);
+        }
+        filterChain.doFilter(request, response);
+    }
+}
+
+// Token 生成与验证
+public class JwtUtil {
+    private static final String SECRET = "heiji-delivery-secret-key";
+    
+    public static String generateToken(Long id, String username) {
+        Map<String, Object> claims = new HashMap<>();
+        claims.put("id", id);
+        claims.put("username", username);
+        return Jwts.builder()
+                .setClaims(claims)
+                .setExpiration(new Date(System.currentTimeMillis() + 7200000))
+                .signWith(SignatureAlgorithm.HS256, SECRET)
+                .compact();
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="diff-card">
+                <h4>4. 订单状态流转 - 状态机模式</h4>
+                <p><strong>问题：</strong> 订单状态流转复杂（待支付、待接单、待派送、已完成、已取消），需要严格控制状态转换逻辑。</p>
+                <p><strong>解决方案：</strong> 使用状态机模式管理订单状态流转，定义明确的状态转换规则，避免非法状态转换，确保订单流程的正确性。</p>
+                <div class="code-section">
+                    <pre><code>// 订单状态枚举
+public enum OrderStatus {
+    PENDING_PAY(1, "待支付"),
+    PENDING_ACCEPT(2, "待接单"),
+    PENDING_DELIVER(3, "待派送"),
+    COMPLETED(4, "已完成"),
+    CANCELLED(5, "已取消");
+    
+    private final int code;
+    private final String desc;
+}
+
+// 状态转换校验
+@Service
+public class OrderStatusService {
+    private static final Map<OrderStatus, List<OrderStatus>> TRANSITIONS = Map.of(
+        OrderStatus.PENDING_PAY, List.of(OrderStatus.PENDING_ACCEPT, OrderStatus.CANCELLED),
+        OrderStatus.PENDING_ACCEPT, List.of(OrderStatus.PENDING_DELIVER, OrderStatus.CANCELLED),
+        OrderStatus.PENDING_DELIVER, List.of(OrderStatus.COMPLETED)
+    );
+    
+    public boolean canTransition(OrderStatus from, OrderStatus to) {
+        return TRANSITIONS.getOrDefault(from, List.of()).contains(to);
+    }
+}</code></pre>
+                </div>
+            </div>
+
+            <div class="diff-card">
+                <h4>5. 文件上传与存储 - 阿里云 OSS</h4>
+                <p><strong>问题：</strong> 菜品图片、员工头像等文件需要高效存储和访问。</p>
+                <p><strong>解决方案：</strong> 集成阿里云 OSS 对象存储服务，实现文件的上传、下载和管理。通过配置 CDN 加速，提高图片加载速度。</p>
+                <div class="code-section">
+                    <pre><code>// 文件上传服务
+@Service
+public class OssService {
+    @Autowired
+    private OSS ossClient;
+    
+    public String upload(MultipartFile file) throws IOException {
+        String fileName = UUID.randomUUID().toString() + file.getOriginalFilename();
+        ossClient.putObject("heiji-delivery", fileName, file.getInputStream());
+        return "https://heiji-delivery.oss-cn-hangzhou.aliyuncs.com/" + fileName;
+    }
+}</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="image-modal" onclick="closeModal()">
+        <img id="modal-image" src="" alt="大图">
+    </div>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p>&copy; 2026 陈炫泰. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+    <script>
+        function openModal(img) {
+            const modal = document.getElementById('image-modal');
+            const modalImg = document.getElementById('modal-image');
+            modalImg.src = img.src;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('image-modal');
+            modal.classList.remove('active');
+        }
+
+        document.querySelectorAll('.section-tab').forEach((tab, index) => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.section-tab').forEach(t => t.classList.remove('active'));
+                document.querySelectorAll('.section-content').forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.querySelectorAll('.section-content')[index].classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

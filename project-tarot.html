@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>塔罗牌学习工具 - 陈炫泰作品集</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .tarot-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tarot-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .tarot-header h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .tarot-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .day-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .day-tab {
+            padding: 0.75rem 2rem;
+            background: rgba(236, 72, 153, 0.1);
+            border: 1px solid rgba(236, 72, 153, 0.2);
+            border-radius: 25px;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .day-tab.active {
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(236, 72, 153, 0.4);
+        }
+
+        .day-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .day-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .learning-section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .learning-section h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-pink);
+        }
+
+        .learning-section ul {
+            list-style: none;
+        }
+
+        .learning-section li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .learning-section li:last-child {
+            border-bottom: none;
+        }
+
+        .learning-section li::before {
+            content: '✦';
+            color: var(--accent-purple);
+        }
+
+        .draw-section {
+            text-align: center;
+            padding: 3rem;
+            background: var(--bg-card);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(236, 72, 153, 0.2);
+        }
+
+        #card-container {
+            width: 200px;
+            height: 300px;
+            margin: 0 auto 2rem;
+            perspective: 1000px;
+            transition: transform 0.5s ease;
+        }
+
+        .tarot-card {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a25 0%, #2a1a35 100%);
+            border-radius: 15px;
+            border: 2px solid rgba(236, 72, 153, 0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(236, 72, 153, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .card-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-pink);
+            margin-bottom: 1rem;
+        }
+
+        .card-keywords {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .card-keywords span {
+            padding: 0.3rem 0.8rem;
+            background: rgba(236, 72, 153, 0.2);
+            border-radius: 10px;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        #draw-btn {
+            padding: 1rem 2.5rem;
+            background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+            border: none;
+            border-radius: 30px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        #draw-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(236, 72, 153, 0.4);
+        }
+
+        #card-result {
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #card-result h3 {
+            font-size: 1.5rem;
+            color: var(--accent-pink);
+            margin-bottom: 1rem;
+        }
+
+        #card-result p {
+            color: var(--text-secondary);
+            line-height: 1.8;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .tips-section {
+            background: rgba(139, 92, 246, 0.1);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border-left: 3px solid var(--accent-purple);
+        }
+
+        .tips-section h4 {
+            color: var(--accent-purple);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tips-section ul {
+            list-style: none;
+        }
+
+        .tips-section li {
+            padding: 0.5rem 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 1.5rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ec4899 0%, #8b5cf6 100%);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: right;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-content">
+            <div class="nav-logo" onclick="window.location.href='index.html'">陈炫泰</div>
+            <div class="nav-links">
+                <a href="index.html">首页</a>
+                <a href="project-tarot.html">塔罗牌工具</a>
+                <a href="project-delivery.html">黑极外卖</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="tarot-container">
+        <div class="tarot-header">
+            <a href="index.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i> 返回首页
+            </a>
+            <h1>🎴 塔罗牌快速学习</h1>
+            <p>3天入门，轻松掌握塔罗牌解读技巧</p>
+        </div>
+
+        <div class="day-tabs">
+            <div class="day-tab active">第一天</div>
+            <div class="day-tab">第二天</div>
+            <div class="day-tab">第三天</div>
+        </div>
+
+        <div class="day-content active">
+            <div class="learning-section">
+                <h3>📚 第一天：记大牌</h3>
+                <ul>
+                    <li>学习22张大阿卡纳的基本含义</li>
+                    <li>理解每张牌的画面特征和象征意义</li>
+                    <li>记忆关键词：正位与逆位的核心概念</li>
+                    <li>建立与牌面的直觉连接</li>
+                </ul>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 33%"></div>
+                </div>
+                <div class="progress-text">完成进度：33%</div>
+            </div>
+
+            <div class="tips-section">
+                <h4><i class="fas fa-lightbulb"></i> 学习建议</h4>
+                <ul>
+                    <li>每天坚持15-30分钟即可</li>
+                    <li>第一天先记忆，不要着急解牌</li>
+                    <li>可以配合图片记忆法</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="day-content">
+            <div class="learning-section">
+                <h3>🎨 第二天：看图说话</h3>
+                <ul>
+                    <li>学习随机抽牌练习方法</li>
+                    <li>培养直觉连接能力</li>
+                    <li>练习描述牌面图像</li>
+                    <li>尝试简单的单牌解读</li>
+                </ul>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 66%"></div>
+                </div>
+                <div class="progress-text">完成进度：66%</div>
+            </div>
+
+            <div class="tips-section">
+                <h4><i class="fas fa-lightbulb"></i> 学习建议</h4>
+                <ul>
+                    <li>大胆联想，相信第一感觉</li>
+                    <li>记录每次抽牌的感受</li>
+                    <li>多练习不同牌的组合</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="day-content">
+            <div class="learning-section">
+                <h3>🔮 第三天：实战解牌</h3>
+                <ul>
+                    <li>掌握四角度解读法</li>
+                    <li>学习案例分析</li>
+                    <li>尝试完整牌阵解读</li>
+                    <li>总结学习成果</li>
+                </ul>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%"></div>
+                </div>
+                <div class="progress-text">完成进度：100%</div>
+            </div>
+
+            <div class="tips-section">
+                <h4><i class="fas fa-lightbulb"></i> 学习建议</h4>
+                <ul>
+                    <li>用四步法系统解读</li>
+                    <li>多分析真实案例</li>
+                    <li>持续练习，积少成多</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="draw-section">
+            <h3>✨ 随机抽牌练习</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 2rem;">点击下方按钮抽取一张牌，练习解读</p>
+            
+            <div id="card-container">
+                <div class="tarot-card">
+                    <div class="card-name">?</div>
+                    <div class="card-keywords">
+                        <span>点击抽取</span>
+                    </div>
+                </div>
+            </div>
+
+            <button id="draw-btn">🎲 抽取塔罗牌</button>
+
+            <div id="card-result">
+                <h3>牌面解读</h3>
+                <p>点击抽取按钮获取解读</p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="social-links">
+            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+        </div>
+        <p>&copy; 2026 陈炫泰. All rights reserved.</p>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
