@@ -424,10 +424,9 @@
 
             <div class="overview-section">
                 <h3>🔗 源码链接</h3>
-                <a href="#" class="source-link disabled" onclick="return false;">
-                    <i class="fab fa-github"></i> GitHub仓库（暂无）
+                <a href="https://github.com/mingzhu843-s/heiji-takeout" class="source-link" target="_blank">
+                    <i class="fab fa-github"></i> GitHub仓库
                 </a>
-                <p style="color: var(--text-secondary); margin-top: 1rem; font-size: 0.9rem;">仓库正在整理中，稍后将提供完整源码链接</p>
             </div>
         </div>
 
@@ -439,34 +438,7 @@
 
             <div class="overview-section">
                 <h3>📐 技术架构</h3>
-                <div class="code-section">
-                    <pre><code>┌─────────────────────────────────────────────────────────────┐
-│                      用户端（微信小程序）                      │
-│  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ │
-│  │ 分类浏览 │ │ 菜品查询 │ │ 购物车  │ │ 下单支付 │ │ 历史订单 │ │
-│  └────┬────┘ └────┬────┘ └────┬────┘ └────┬────┘ └────┬────┘ │
-│       └───────────┴───────────┴───────────┴───────────┘       │
-└─────────────────────────────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│                   统一后端API服务                              │
-│  ┌───────────────────────────────────────────────────────┐   │
-│  │               Spring Boot 核心框架                     │   │
-│  ├───────────────────────────────────────────────────────┤   │
-│  │  RESTful API接口 | JWT统一身份校验 | Redis缓存加速      │   │
-│  └───────────────────────────────────────────────────────┘   │
-└─────────────────────────────────────────────────────────────┘
-                           │
-                           ▼
-┌─────────────────────────────────────────────────────────────┐
-│                      管理端（Web后台）                         │
-│  ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ ┌─────────┐ │
-│  │ 员工管理 │ │ 分类管理 │ │ 菜品管理 │ │ 订单管理 │ │ 数据统计 │ │
-│  └────┬────┘ └────┬────┘ └────┬────┘ └────┬────┘ └────┬────┘ │
-│       └───────────┴───────────┴───────────┴───────────┘       │
-└─────────────────────────────────────────────────────────────┘</code></pre>
-                </div>
+                <img src="assets/images/architecture-3.png" alt="技术架构图" class="architecture-img" onclick="openModal(this)">
             </div>
 
             <div class="overview-section">
@@ -947,9 +919,7 @@ public class OssService {
 
     <footer class="footer">
         <div class="social-links">
-            <a href="#" class="social-link"><i class="fab fa-github"></i></a>
-            <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
-            <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+            <a href="https://github.com/mingzhu843-s" class="social-link" target="_blank"><i class="fab fa-github"></i></a>
         </div>
         <p>&copy; 2026 陈炫泰. All rights reserved.</p>
     </footer>
